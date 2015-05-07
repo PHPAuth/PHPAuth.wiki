@@ -149,6 +149,17 @@ Checks if a session hash is valid
 **Returns**:
 * (boolean)
 
+## getSessionUID
+
+**Description**:
+Retrieves the UID associated with a given session hash
+
+**Parameters**:
+* `$hash` (string): The session hash
+
+**Returns**:
+* `$uid` (int): User's ID
+
 ## isEmailTaken
 
 **Description**:  
