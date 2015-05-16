@@ -1,5 +1,3 @@
-# System error codes
-
 System errors are errors that are internal to the server, that don't really concern
 the user, so we masquerade them behind the "A system error has been encountered. Please try again."
 message.
