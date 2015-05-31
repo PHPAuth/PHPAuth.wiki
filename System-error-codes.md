@@ -14,7 +14,7 @@ appended to the end of the error message. And here is what they mean:
 * `#07`: (deleteUser) Failed to delete user's requests from request table
 * `#08`: (addRequest) Request type is invalid
 * `#09`: (addRequest) Failed to insert row into request table
-* `#10`: (addRequest) Failed to send action / reset email (Sendmail / SMTP problem)
+* `#10`: (addRequest) Failed to send activation / reset email (Sendmail / SMTP problem)
 * `#11`: (resetPass) Failed to get user from user table
 * `#12`: (resetPass) Failed to update user's password in user table
 * `#13`: (changePassword) Failed to get user from user table
