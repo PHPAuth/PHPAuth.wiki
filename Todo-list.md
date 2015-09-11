@@ -1,5 +1,5 @@
 ## Incomplete
-* Plugin class (https://github.com/PHPAuth/PHPAuth/issues/87)
+* Plugin class  [#87](https://github.com/PHPAuth/PHPAuth/issues/87)
 
 ## Complete
 * 
