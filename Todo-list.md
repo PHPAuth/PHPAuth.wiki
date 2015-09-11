@@ -2,7 +2,7 @@
     - [ ] Plugin class  ([#87](https://github.com/PHPAuth/PHPAuth/issues/87))
     - [ ] Better session handling
     - [ ] Update [PHPAuth](http://phpauth.github.io/PHPAuth) website
-    - [ ] [Language files engine implementation](https://github.com/PHPAuth/PHPAuth/issues/89)
+    - [ ] Language files engine implementation ([#89](https://github.com/PHPAuth/PHPAuth/issues/89))
     - [ ] Able to specify password rules
     - [ ] User groups ([#24](https://github.com/PHPAuth/PHPAuth/issues/24))
     - [ ] Composer support ([#25](https://github.com/PHPAuth/PHPAuth/issues/25))
