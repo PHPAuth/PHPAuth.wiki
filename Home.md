@@ -1,6 +1,6 @@
 Welcome to the PHPAuth wiki!
 
-* [PHPAuth: Class Methods](Class-Methods)
-* [PHPAuth: Class Methods](Class-Methods)
-* [PHPAuth: Class Methods](Class-Methods)
-* [PHPAuth: Class Methods](Class-Methods)
+* [Class Methods](Class-Methods)
+* [Feature list](Feature list)
+* [System error codes](System error codes)
+* [Todo list](Todo list)
