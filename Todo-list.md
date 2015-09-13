@@ -7,6 +7,7 @@
     - [ ] Composer support ([#25](https://github.com/PHPAuth/PHPAuth/issues/25))
     - [ ] Able to specify password rules
     - [ ] Return error code ([#98](https://github.com/PHPAuth/PHPAuth/issues/98))
+    - [ ] Configurable to use or not to use activation
 
 ----------
 - [x] Completed task
