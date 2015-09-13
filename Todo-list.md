@@ -1,11 +1,12 @@
 ## Core
 - [ ] Incomplete task
-    - [ ] Plugin class  ([#87](https://github.com/PHPAuth/PHPAuth/issues/87))
+    - [ ] Plugin class  
     - [ ] Better session handling
     - [ ] Language files engine implementation ([#89](https://github.com/PHPAuth/PHPAuth/issues/89))
     - [ ] User groups ([#24](https://github.com/PHPAuth/PHPAuth/issues/24))
     - [ ] Composer support ([#25](https://github.com/PHPAuth/PHPAuth/issues/25))
     - [ ] Able to specify password rules
+    - [ ] Return error code ([#98](https://github.com/PHPAuth/PHPAuth/issues/98))
 
 ----------
 - [x] Completed task
