@@ -1,4 +1,4 @@
-Λειπουν απο το doc η μεθοδος addUser(),deleteUser(),changePassword()
+Λειπουν απο το doc η μεθοδος addUser(),deleteUser(),deleteFromProfile(),deleteFromAuth(),changePassword(),isActive()
 
 ## __construct
 **Description**:  
