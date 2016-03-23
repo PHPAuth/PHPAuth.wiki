@@ -1,3 +1,5 @@
+Λειπουν απο το doc η μεθοδος addUser(),deleteUser(),changePassword()
+
 ## __construct
 **Description**:  
 Creates an instance of the Auth class with the provided database connection, config and language variable.
