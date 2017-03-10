@@ -14,7 +14,8 @@ Creates an instance of the Auth class with the provided database connection, con
 ## login
 
 **Description**:  
-Authenticates a user with the system. Note: You need to take the returned session hash and create the session cookie, the method does not do this for you.
+Authenticates a user with the system.
+Note: You need to set the session, the method does not do this for you! Name of the cookie; authID. Value of this cookie should be the returned hash.
 
 **Parameters**:
 * `$email` (string): User's email address
