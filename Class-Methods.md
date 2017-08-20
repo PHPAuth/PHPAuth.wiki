@@ -39,6 +39,9 @@ Handles the registration of a new user.
 * `$email` (string): User's email address
 * `$password` (string): User's password
 * `$repeatpassword` (string): User's password confirmation
+* `$params` (array): additional params to set in users table (attr_name => value), default Array()
+* `$captcha` (string): captcha code if needed, default NULL
+* `$sendmail` (boolean): enable/disable email activation, default NULL
 
 **Returns**:  
 * `$return` (array)
