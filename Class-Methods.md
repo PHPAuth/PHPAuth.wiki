@@ -21,6 +21,7 @@ Note: You need to set the session, the method does not do this for you! Name of 
 * `$email` (string): User's email address
 * `$password` (string): User's password
 * `$remember` (boolean): Remember me checkbox value (temporary or permanent session)
+* `$captcha` (string): captcha code if needed, default NULL
 
 **Returns**:  
 * `$return` (array)
