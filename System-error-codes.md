@@ -20,3 +20,4 @@ appended to the end of the error message. And here is what they mean:
 * `#13`: (changePassword) Failed to get user from user table
 * `#14`: (changeEmail) Failed to get user from user table
 * `#15`: (changeEmail) Failed to update user's email in user table
+* `#16`: (Language) Translation failed
