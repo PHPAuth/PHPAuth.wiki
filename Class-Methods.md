@@ -399,3 +399,16 @@ Provides the current user's IP
 
 **Returns**:
 * `$ip` (string): User's IP
+
+## password_verify_with_rehash
+
+**Description**:
+Verifies the entered password against the stored hash. If the `bcrypt_cost` setting are now stronger than when the password was originally hashed and stored in the database, the password will be rehashed and the database-entry replaced by the new value.
+
+**Parameters**:
+* `$password` (string): Password to verify.
+* `$hash` (string): Hash to to verify password against.
+* `$uid` (int): User's id.
+
+**Returns**:
+* (boolean)
