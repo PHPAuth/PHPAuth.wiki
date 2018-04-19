@@ -2,7 +2,7 @@
 - [ ] Incomplete task
     - [ ] Plugin class  
     - [ ] Better session handling
-    - [ ] Language files engine implementation ([#89](https://github.com/PHPAuth/PHPAuth/issues/89))
+    - [x] Language files engine implementation ([#89](https://github.com/PHPAuth/PHPAuth/issues/89))
     - [ ] User groups ([#24](https://github.com/PHPAuth/PHPAuth/issues/24))
     - [x] Composer support ([#25](https://github.com/PHPAuth/PHPAuth/issues/25))
     - [x] Manual install
