@@ -1,12 +1,10 @@
-
 ## __construct
 **Description**:  
-Creates an instance of the Auth class with the provided database connection, config and language variable.
+Creates an instance of the Auth class with the provided database connection and config class instance.
 
 **Parameters**:
 * `$dbh` : PDO Database connection
 * `$config` : An instance of the Config class
-* `$lang` (array): The language file variable 
 
 **Returns**:  
 > Void
@@ -15,13 +13,13 @@ Creates an instance of the Auth class with the provided database connection, con
 
 **Description**:  
 Authenticates a user with the system.
-Note: You need to set the session, the method does not do this for you! Name of the cookie; 'authID'. Value of this cookie should be the returned hash.
+Note: Will be installed cookie named `config->cookie_name` (see config)
 
 **Parameters**:
 * `$email` (string): User's email address
 * `$password` (string): User's password
 * `$remember` (boolean): Remember me checkbox value (temporary or permanent session)
-* `$captcha` (string): captcha code if needed, default NULL
+* `$$captcha_response` (string): captcha response code if needed, default NULL
 
 **Returns**:  
 * `$return` (array)
@@ -41,8 +39,8 @@ Handles the registration of a new user.
 * `$password` (string): User's password
 * `$repeatpassword` (string): User's password confirmation
 * `$params` (array): additional params to set in users table (attr_name => value), default Array()
-* `$captcha` (string): captcha code if needed, default NULL
-* `$sendmail` (boolean): enable/disable email activation, default NULL
+* `$captcha_response` (string): captcha code if needed, default NULL
+* `$use_email_activation` (boolean): enable/disable email activation, default NULL
 
 **Returns**:  
 * `$return` (array)
@@ -412,3 +410,34 @@ Verifies the entered password against the stored hash. If the `bcrypt_cost` sett
 
 **Returns**:
 * (boolean)
+
+## updateUser 
+
+**Description**:  
+Updates a user info at the database
+
+**Parameters**:  
+* `$uid` (int): User id
+* `$params` (array) User data
+
+**Returns**:  
+* `$return` (array)
+    * `error` (boolean): Informs whether an error was encountered or not
+    * `message` (string): User-friendly error / success message
+
+## getCurrentUID 
+
+**Description**:  
+Returns current user UID if logged or FALSE otherwise.
+
+**Returns**:  
+* `$return` (int): user UID
+
+## getCurrentUserInfo
+
+**Description**:  
+Return info about current user or FALSE
+
+**Returns**:  
+* `$return` (array): userinfo
+
