@@ -433,7 +433,7 @@ Returns current user UID if logged or FALSE otherwise.
 **Returns**:  
 * `$return` (int): user UID
 
-## getCurrentUserInfo
+## getCurrentUser
 
 **Description**:  
 Return info about current user or FALSE
