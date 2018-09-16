@@ -90,7 +90,7 @@ Get current user's session hash
 **Parameters**:
 * Void
 
-**Returns:**:
+**Returns**:
 * $hash (string): Current user's session hash 
 * false (boolean): False if no cookie
 
