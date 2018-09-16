@@ -91,8 +91,8 @@ Get current user's session hash
 * Void
 
 **Returns:**:
-*$hash (string):Current user's session hash 
-*false (boolean):False if no cookie
+* $hash (string):Current user's session hash 
+* false (boolean):False if no cookie
 
 ## getHash
 
