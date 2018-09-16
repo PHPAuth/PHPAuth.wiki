@@ -83,6 +83,17 @@ Terminates a given session
 **Returns**:  
 * (boolean)
 
+## getCurrentSessionHash
+**Description**:  
+Get current user's session hash
+
+**Parameters**:
+* Void
+
+**Returns:**:
+*$hash (string):Current user's session hash 
+*false (boolean):False if no cookie
+
 ## getHash
 
 **Description**:  
