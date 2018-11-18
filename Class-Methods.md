@@ -141,7 +141,7 @@ Creates a session for a given UID. Also installs a cookie named `config->cookie_
     * `hash` (string): The session hash to be stored in the session cookie
     * `expire` (int): Timestamp of session expiry time 
 
-## deleteExistingSessions
+## deleteExistingSessions (protected)
 
 **Description**:  
 Removes all existing sessions for a given UID
@@ -152,7 +152,7 @@ Removes all existing sessions for a given UID
 **Returns**:  
 * (boolean)
 
-## deleteSession
+## deleteSession (protected)
 
 **Description**:  
 Deletes the session associated with a given session hash
