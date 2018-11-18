@@ -19,7 +19,7 @@ Note: Will be installed cookie named `config->cookie_name` (see config)
 * `$email` (string): User's email address
 * `$password` (string): User's password
 * `$remember` (boolean): Remember me checkbox value (temporary or permanent session)
-* `$$captcha_response` (string): captcha response code if needed, default NULL
+* `$captcha_response` (string): captcha response code if needed, default NULL
 
 **Returns**:  
 * `$return` (array)
