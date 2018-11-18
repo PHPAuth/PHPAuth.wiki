@@ -93,16 +93,6 @@ Terminates all sessions with a same UID.
 
 **Returns**:  
 * (boolean)
-## getCurrentSessionHash
-**Description**:  
-Get current user's session hash
-
-**Parameters**:
-* Void
-
-**Returns**:
-* $hash (string): Current user's session hash 
-* false (boolean): False if no cookie
 
 ## getHash
 
@@ -481,15 +471,15 @@ Provides the current user's IP
 * `$ip` (string): User's IP
 
 ## getCurrentSessionHash
-
-**Description**:
-Returns current session hash
+**Description**:  
+Get current user's session hash
 
 **Parameters**:
-> Void
+* Void
 
 **Returns**:
-* `hash` (string): Current session hash
+* $hash (string): Current user's session hash 
+* false (boolean): False if no cookie
 
 ## isLogged
 
