@@ -67,6 +67,7 @@ Creates a password reset request for a given email address and sends email
 
 **Parameters**:
 * `$email` (string): User's email address
+* `$use_email_activation` (boolean, optional): enable/disable email activation, default NULL
 
 **Returns**:  
 * `$return` (array)
@@ -83,6 +84,15 @@ Terminates a given session
 **Returns**:  
 * (boolean)
 
+## logoutAll
+**Description**:
+Terminates all sessions with a same UID.
+
+**Parameters**:
+* `$uid` (int): User's ID
+
+**Returns**:  
+* (boolean)
 ## getCurrentSessionHash
 **Description**:  
 Get current user's session hash
@@ -117,10 +127,10 @@ Gets the user's ID associated with a given email address
 **Returns**:  
 * `$id` (int): User's ID
 
-## addSession
+## addSession (protected)
 
 **Description**:  
-Creates a session for a given UID
+Creates a session for a given UID. Also installs a cookie named `config->cookie_name`.
 
 **Parameters**:
 * `$uid` (int): User's ID
@@ -194,11 +204,28 @@ Adds a new user to the database
 **Parameters**:  
 * `$email` (string): User's email address
 * `$password` (string): User's password
+* `$params` (array, optional): additional params to set in users table (attr_name => value), default Array()
+* `$use_email_activation` (boolean, optional): enable/disable email activation
 
 **Returns**:  
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+
+## getBaseUser (protected)
+
+**Description**:
+Gets basic user data for a given UID
+
+**Parameters**:
+* `$uid` (int): User's ID
+
+**Returns**:
+* `$data` (array)
+    * `email` (string): User's email address
+    * `password` (string): User's password
+    * `isactive` (boolean): Is user's account activated
+    * `uid` (int): User's ID
 
 ## getUser
 
@@ -207,6 +234,7 @@ Gets user data for a given UID
 
 **Parameters**:
 * `$uid` (int): User's ID
+* `$withpassword` (boolean, optional): Whether to include the user's password in the returned data array, default false (Note: `password` returned is bcrypt-encrypted hash, not their actual password)
 
 **Returns**:
 * `$data` (array)
@@ -224,13 +252,27 @@ Delete's a user's account, sessions and requests
 **Parameters**:
 * `$uid` (int): User's ID
 * `$password` (string): User's password
+* `$captcha_response` (string, optional): captcha response code if needed, default NULL
 
 **Returns**:
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
 
-## addRequest
+## deleteUserForced
+
+**Description**:
+Force delete user without password or captcha verification
+
+**Parameters**:
+* `$uid` (int): User's ID
+
+**Returns**:
+* `$return` (array)
+    * `error` (boolean): Informs whether an error was encountered or not
+    * `message` (string): User-friendly error / success message
+
+## addRequest (protected)
 
 **Description**:
 Creates a new password reset / activation request for a given user and sends the email
@@ -239,6 +281,7 @@ Creates a new password reset / activation request for a given user and sends the
 * `$uid` (int): User's ID
 * `$email` (string): User's email address
 * `$type` (string): Type of request (`activation` or `reset`)
+* `$use_email_activation` (boolean, optional): enable/disable email activation, default undefined
 
 **Returns**:
 * `$return` (array)
@@ -260,7 +303,7 @@ Returns request data based on request key and type
     * `id` (int): Request ID
     * `uid` (int): User's ID
 
-## deleteRequest
+## deleteRequest (protected)
 
 **Description**:
 Deletes a request by request ID
@@ -271,7 +314,7 @@ Deletes a request by request ID
 **Returns**:
 * (boolean)
 
-## validatePassword
+## validatePassword (protected)
 
 **Description**:
 Checks if a password meets specific length and strength requirements
@@ -282,8 +325,9 @@ Checks if a password meets specific length and strength requirements
 **Returns**:
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
+    * `message` (string): User-friendly error / success message
 
-## validateEmail
+## validateEmail (protected)
 
 **Description**:
 Checks if an email address is valid and is not banned
@@ -294,6 +338,7 @@ Checks if an email address is valid and is not banned
 **Returns**:
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
+    * `message` (string): User-friendly error / success message
 
 ## resetPass
 
@@ -304,6 +349,7 @@ Allows a user to change their password with a password reset request key
 * `$key` (string): Request key
 * `$password` (string): User's password
 * `$repeatpassword` (string): User's password confirmation
+* `$captcha_response` (string, optional): captcha response code if needed, default NUL
 
 **Returns**:
 * `$return` (array)
@@ -317,6 +363,7 @@ Allows a user to resend an activation email
 
 **Parameters**:
 * `$email` (string): User's email address
+* `$use_email_activation` (boolean, optional): enable/disable email activation, default null
 
 **Returns**:
 * `$return` (array)
@@ -333,6 +380,7 @@ Allows a user to change their password
 * `$currpass` (string): User's current password
 * `$newpass` (string): User's new password
 * `$repeatnewpass` (string): User's new password confirmation
+* `$captcha_response` (string, optional): captcha response code if needed, default NULL
 
 **Returns**:
 * `$return` (array)
@@ -348,6 +396,7 @@ Allows a user to change their email address
 * `$uid` (int): User's ID
 * `$email` (string): User's new email address
 * `$password` (string): User's password
+* `$captcha` (string, optional): captcha response code if needed, default NULL
 
 **Returns**:
 * `$return` (array)
@@ -365,7 +414,29 @@ Checks if an IP is temporarily blocked from the system
 **Returns**:
 * (boolean)
 
-## addAttempt
+## checkCaptcha (protected)
+
+**Description**:
+Verifies a captcha code. (Currently returns `true` for any value.)
+
+**Parameters**:
+* `$captcha` (string, optional): captcha response code
+
+**Returns**:
+* (boolean)
+
+## checkReCaptcha (protected)
+
+**Description**:
+Check Google Recaptcha code. If reCaptcha disabled in config or config not defined - return TRUE (captcha passed)
+
+**Parameters**:
+* `$captcha_response` (string, optional): captcha response code
+
+**Returns**:
+* (boolean)
+
+## addAttempt (protected)
 
 **Description**:
 Increments the attempt counter for the current IP
@@ -376,13 +447,14 @@ Increments the attempt counter for the current IP
 **Returns**:
 * (boolean)
 
-## deleteAttempts
+## deleteAttempts (protected)
 
 **Description**:
 Resets the attempt counter for a given IP
 
 **Parameters**:
 * `$ip` (string): User's IP
+* `$all` (boolean): If true, delete all attempts. If false, delete all expired attempts.
 
 **Returns**:
 * (boolean)
@@ -398,7 +470,7 @@ Provides a randomly generated string
 **Returns**:
 * `$key` (string): Randomly generated string
 
-## getIp
+## getIp (protected)
 
 **Description**:
 Provides the current user's IP
@@ -408,6 +480,63 @@ Provides the current user's IP
 
 **Returns**:
 * `$ip` (string): User's IP
+
+## getCurrentSessionHash
+
+**Description**:
+Returns current session hash
+
+**Parameters**:
+> Void
+
+**Returns**:
+* `hash` (string): Current session hash
+
+## isLogged
+
+**Description**:
+Returns is user logged in
+
+**Parameters**:
+> Void
+
+**Returns**:
+* (boolean)
+
+## getCurrentUser
+
+**Description**:
+Gets user data for current user (from cookie/session_hash) and returns an array, password is not returned
+
+**Parameters**:
+> Void
+
+**Returns**:
+* (array, or false if no current user)
+
+## comparePasswords
+
+**Description**:
+Compare user's password with given password
+
+**Parameters**:
+* `$userid` (int): User's ID
+* `$password_for_check` (string): User's password
+
+**Returns**:
+* (boolean)
+
+## comparePasswords
+
+**Description**:
+Compare user's password with given password
+
+**Parameters**:
+* `$userid` (int): User's ID
+* `$password_for_check` (string): User's password
+
+**Returns**:
+* (boolean)
 
 ## password_verify_with_rehash
 
@@ -421,6 +550,32 @@ Verifies the entered password against the stored hash. If the `bcrypt_cost` sett
 
 **Returns**:
 * (boolean)
+
+## __lang
+
+**Description**:
+Translates key-message to defined language using substitutional params
+
+**Parameter**:
+* `$key` (string): String to translate
+
+**Returns**:
+* `$return` (mixed)
+
+## do_SendMail
+
+**Description**:
+Send email via PHPMailer.
+
+**Parameters**:
+* `$email` (string): Destination email address
+* `$type` (string): 'activation' or 'reset'
+* `$key` (string): Random string key
+
+**Returns**:
+* `$return` (array)
+    * `error` (boolean): Informs whether an error was encountered or not
+    * `message` (string): User-friendly error / success message
 
 ## updateUser 
 
@@ -444,7 +599,7 @@ Returns current user UID if logged or FALSE otherwise.
 **Returns**:  
 * `$return` (int): user UID
 
-## getCurrentUser
+## getCurrentSessionUserInfo
 
 **Description**:  
 Return info about current user or FALSE
