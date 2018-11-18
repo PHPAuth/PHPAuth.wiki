@@ -111,7 +111,6 @@ Hashes a given string with the provided salt using bcrypt
 
 **Parameters**:
 * `$string` (string): String to hash
-* `$salt` (string): Salt to hash the string with
 
 **Returns**:  
 * (string)
