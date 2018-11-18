@@ -526,18 +526,6 @@ Compare user's password with given password
 **Returns**:
 * (boolean)
 
-## comparePasswords
-
-**Description**:
-Compare user's password with given password
-
-**Parameters**:
-* `$userid` (int): User's ID
-* `$password_for_check` (string): User's password
-
-**Returns**:
-* (boolean)
-
 ## password_verify_with_rehash
 
 **Description**:
