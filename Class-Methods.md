@@ -73,6 +73,8 @@ Creates a password reset request for a given email address and sends email
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+    * `token` (string): Token/Key of the request that is needed by the user to reset password
+    * `expire` (string): Timestamp of the expiration of the request (valid until this timestamp)
 
 ## logout
 **Description**:  
