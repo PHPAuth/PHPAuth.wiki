@@ -202,6 +202,7 @@ Adds a new user to the database
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+    * `uid` (int): Generated User's ID
 
 ## getBaseUser (protected)
 
@@ -278,6 +279,8 @@ Creates a new password reset / activation request for a given user and sends the
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+    * `token` (string): Token/Key of the request that is needed by the user to reset password
+    * `expire` (string): Timestamp of the expiration of the request (valid until this timestamp)
 
 ## getRequest
 
