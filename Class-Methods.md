@@ -18,8 +18,8 @@ Note: Will be installed cookie named `config->cookie_name` (see config)
 **Parameters**:
 * `$email` (string): User's email address
 * `$password` (string): User's password
-* `$remember` (boolean): Remember me checkbox value (temporary or permanent session)
-* `$captcha_response` (string): captcha response code if needed, default NULL
+* `$remember` (int, optional): Remember me checkbox value (temporary or permanent session)
+* `$captcha_response` (string, optional): captcha response code if needed, default NULL
 
 **Returns**:  
 * `$return` (array)
@@ -27,6 +27,7 @@ Note: Will be installed cookie named `config->cookie_name` (see config)
     * `message` (string): User-friendly error / success message
     * `hash` (string): The session hash to be stored in the session cookie
     * `expire` (int): Timestamp of session expiry time
+    * `cookie_name` (string): Name of the cookie (same as the one from config)
 
 
 ## register
@@ -39,21 +40,24 @@ Handles the registration of a new user.
 * `$password` (string): User's password
 * `$repeatpassword` (string): User's password confirmation
 * `$params` (array): additional params to set in users table (attr_name => value), default Array()
-* `$captcha_response` (string): captcha code if needed, default NULL
-* `$use_email_activation` (boolean): enable/disable email activation, default NULL
+* `$captcha_response` (string, optional): captcha code if needed, default NULL
+* `$use_email_activation` (boolean, optional): enable/disable email activation, default NULL
 
 **Returns**:  
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+    * `uid` (int): Id of the new user
+    * `token` (string): Token of the user-account-activation-email-request
 
 
 ## activate
+
 **Description**:  
-Activates a user's account with the activation key sent via email
+Activates a user's account with the activation token sent via email
 
 **Parameters**:
-* `$key` (string): The user's activation key
+* `$activate_token` (string): The user's activation token
 
 **Returns**:  
 * `$return` (array)
@@ -67,7 +71,7 @@ Creates a password reset request for a given email address and sends email
 
 **Parameters**:
 * `$email` (string): User's email address
-* `$use_email_activation` (boolean, optional): enable/disable email activation, default NULL
+* `$use_email_activation` (boolean, optional): enable/disable email activation, default false
 
 **Returns**:  
 * `$return` (array)
@@ -75,10 +79,12 @@ Creates a password reset request for a given email address and sends email
     * `message` (string): User-friendly error / success message
     * `token` (string): Token/Key of the request that is needed by the user to reset password
     * `expire` (string): Timestamp of the expiration of the request (valid until this timestamp)
+    * `uid` (string): Id of the user which belongs to the email address
 
 ## logout
+
 **Description**:  
-Terminates a given session
+Logs out the session identified by hash
 
 **Parameters**:
 * `$hash` (string): User's session hash
@@ -87,6 +93,7 @@ Terminates a given session
 * (boolean)
 
 ## logoutAll
+
 **Description**:
 Terminates all sessions with a same UID.
 
@@ -131,6 +138,7 @@ Creates a session for a given UID. Also installs a cookie named `config->cookie_
 * `$data` (array)
     * `hash` (string): The session hash to be stored in the session cookie
     * `expire` (int): Timestamp of session expiry time 
+    * `cookie_crc` (string): Checksum of the hash for later on compare
 
 ## deleteExistingSessions (protected)
 
@@ -161,6 +169,7 @@ Checks if a session hash is valid
 
 **Parameters**:
 * `$hash` (string): The session hash
+* `$device_id` (string): A optional device id, which is used instead of ip address, should be used if session should be valid in different networks (client's public ip changes eg of switching from wifi to cellular on phone), device_id must be provided first on login() function.
 
 **Returns**:
 * (boolean)
@@ -187,6 +196,17 @@ Checks if an email is already in use by another user
 **Returns**:  
 * (boolean)
 
+## isEmailBanned
+
+**Description**
+Checks if the provided email is banned
+
+**Parameters**
+* `$email` (string): An email address to check
+
+**Returns**
+* (boolean)
+
 ## addUser
 
 **Description**:  
@@ -203,6 +223,7 @@ Adds a new user to the database
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
     * `uid` (int): Generated User's ID
+    * `token` (int): Token of the email activation request
 
 ## getBaseUser (protected)
 
@@ -222,19 +243,21 @@ Gets basic user data for a given UID
 ## getUser
 
 **Description**:
-Gets user data for a given UID
+Gets user data for a given UID (all columns of the user-row)
 
 **Parameters**:
 * `$uid` (int): User's ID
-* `$withpassword` (boolean, optional): Whether to include the user's password in the returned data array, default false (Note: `password` returned is bcrypt-encrypted hash, not their actual password)
+* `$withpassword` (boolean, optional): Whether to include the user's password in the returned data array, default false (Note: `password` returned is bcrypt-encrypted hash, not their actual cleartype password)
 
 **Returns**:
 * `$data` (array)
+    * `id` (int): User's ID
     * `email` (string): User's email address
     * `password` (string): User's password
-    * `salt` (string): User's salt
     * `isactive` (boolean): Is user's account activated
-    * `uid` (int): User's ID
+    * `dt`(datetime): Timestamp of row creation
+    * ... (all other columns of the row)
+
 
 ## deleteUser
 
@@ -254,7 +277,7 @@ Delete's a user's account, sessions and requests
 ## deleteUserForced
 
 **Description**:
-Force delete user without password or captcha verification
+Force delete user without password or captcha verification (also deletes sessions and requests of the user)
 
 **Parameters**:
 * `$uid` (int): User's ID
@@ -311,13 +334,13 @@ Deletes a request by request ID
 ## validatePassword (protected)
 
 **Description**:
-Checks if a password meets specific length and strength requirements
+Checks if a password meets specific length
 
 **Parameters**:
 * `$password` (string): User's password
 
 **Returns**:
-* `$return` (array)
+* `$state` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
 
@@ -363,6 +386,7 @@ Allows a user to resend an activation email
 * `$return` (array)
     * `error` (boolean): Informs whether an error was encountered or not
     * `message` (string): User-friendly error / success message
+    * `token` (string): The token of the request (needed by the user)
 
 ## changePassword
 
@@ -400,18 +424,18 @@ Allows a user to change their email address
 ## isBlocked
 
 **Description**:
-Checks if an IP is temporarily blocked from the system
+Checks if an IP is temporarily blocked, allowed or should be verified (eg by captcha) from the system
 
 **Parameters**:
 > Void
 
 **Returns**:
-* (boolean)
+* (string): 'allow', 'verfiy', 'block'
 
 ## checkCaptcha (protected)
 
 **Description**:
-Verifies a captcha code. (Currently returns `true` for any value.)
+You can implement the verification of the captcha here...
 
 **Parameters**:
 * `$captcha` (string, optional): captcha response code
@@ -448,7 +472,7 @@ Resets the attempt counter for a given IP
 
 **Parameters**:
 * `$ip` (string): User's IP
-* `$all` (boolean): If true, delete all attempts. If false, delete all expired attempts.
+* `$all` (boolean, optional): If true, delete all attempts. If false, delete all expired attempts.
 
 **Returns**:
 * (boolean)
@@ -459,7 +483,7 @@ Resets the attempt counter for a given IP
 Provides a randomly generated string
 
 **Parameters**:
-* `$length` (int): Randomly generated string length
+* `$length` (int, optional): Randomly generated string length
 
 **Returns**:
 * `$key` (string): Randomly generated string
@@ -473,7 +497,7 @@ Provides the current user's IP
 > Void
 
 **Returns**:
-* `$ip` (string): User's IP
+* `$ipAddress` (string): User's IP
 
 ## getCurrentSessionHash
 **Description**:  
@@ -503,10 +527,22 @@ Returns is user logged in
 Gets user data for current user (from cookie/session_hash) and returns an array, password is not returned
 
 **Parameters**:
-> Void
+* `$updateSession` (bool, optional): Renews the user-session (extends timestamp) if true, default false
 
 **Returns**:
 * (array, or false if no current user)
+
+## renewUserSession
+
+**Description**:
+Update user session expire time using either session hash or uid
+
+**Parameters**
+* `$hash` (string): The session hash
+* `$uid` (int, optional): The user's id
+
+**Returns**
+* (boolean)
 
 ## comparePasswords
 
@@ -526,9 +562,9 @@ Compare user's password with given password
 Verifies the entered password against the stored hash. If the `bcrypt_cost` setting are now stronger than when the password was originally hashed and stored in the database, the password will be rehashed and the database-entry replaced by the new value.
 
 **Parameters**:
-* `$password` (string): Password to verify.
-* `$hash` (string): Hash to to verify password against.
-* `$uid` (int): User's id.
+* `$password` (string): Password to verify
+* `$hash` (string): Hash to to verify password against
+* `$uid` (int): User's id
 
 **Returns**:
 * (boolean)
@@ -576,16 +612,39 @@ Updates a user info at the database
 ## getCurrentUID 
 
 **Description**:  
-Returns current user UID if logged or FALSE otherwise.
+Returns current user UID if logged or FALSE otherwise
 
 **Returns**:  
 * `$return` (int): user UID
 
 ## getCurrentSessionUserInfo
 
-**Description**:  
+**Description**:
 Return info about current user or FALSE
 
 **Returns**:  
 * `$return` (array): userinfo
 
+## deleteExpiredAttempts
+
+**Description**:
+
+Deletes all attempts where the expiredate is older than now
+
+## deleteExpiredSessions
+
+**Description**:
+
+Deletes all sessions where the expiredate is older than now
+
+## deleteExpiredRequests
+
+**Description**:
+
+Deletes all requests where the expiredate is older than now
+
+## cron
+
+**Description**:
+
+Deletes all attempts, sessions and requests where the expiredate is older than now
