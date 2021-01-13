@@ -628,23 +628,19 @@ Return info about current user or FALSE
 ## deleteExpiredAttempts
 
 **Description**:
-
 Deletes all attempts where the expiredate is older than now
 
 ## deleteExpiredSessions
 
 **Description**:
-
 Deletes all sessions where the expiredate is older than now
 
 ## deleteExpiredRequests
 
 **Description**:
-
 Deletes all requests where the expiredate is older than now
 
 ## cron
 
 **Description**:
-
 Deletes all attempts, sessions and requests where the expiredate is older than now
